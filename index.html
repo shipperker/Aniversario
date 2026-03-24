@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Historia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --rosa:#f8c8dc;
+  --dorado:#d4af37;
+  --bg:#fff5f7;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  font-family:'Playfair Display';
+  color:#4a3b3b;
+}
+
+/* INTRO */
+#intro {
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Dancing Script';
+  font-size:2rem;
+  z-index:999;
+  animation:fadeOut 4s forwards 3s;
+}
+
+@keyframes fadeOut {
+  to {opacity:0; visibility:hidden;}
+}
+
+/* HEADER */
+header {
+  text-align:center;
+  padding:60px 20px;
+}
+
+h1 {
+  font-family:'Dancing Script';
+  font-size:3.5rem;
+  color:var(--dorado);
+}
+
+/* HERO */
+.hero {
+  max-width:650px;
+  margin:auto;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+.hero img {
+  width:100%;
+}
+
+/* CONTADOR */
+#contador {
+  text-align:center;
+  margin:20px;
+  font-size:1.2rem;
+}
+
+/* FRASES */
+.frase {
+  text-align:center;
+  font-family:'Dancing Script';
+  font-size:1.7rem;
+  margin:40px 20px;
+}
+
+/* GALERÍA */
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+.photo {
+  height:250px;
+  border-radius:15px;
+  background-size:cover;
+  background-position:center;
+  transition:0.5s;
+}
+
+.photo:hover {
+  transform:scale(1.05);
+}
+
+/* CARTA */
+.envelope {
+  width:220px;
+  height:130px;
+  background:var(--rosa);
+  margin:auto;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.letter {
+  display:none;
+  background:white;
+  padding:25px;
+  margin:20px;
+  border-radius:10px;
+  line-height:1.6;
+}
+
+/* BOTÓN */
+button {
+  display:block;
+  margin:50px auto;
+  padding:15px 30px;
+  border:none;
+  background:var(--rosa);
+  color:white;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:1rem;
+}
+
+/* FINAL */
+#final {
+  text-align:center;
+  font-size:2.3rem;
+  display:none;
+  font-family:'Dancing Script';
+}
+
+/* CORAZONES */
+.heart {
+  position:fixed;
+  animation:up 2s forwards;
+}
+
+@keyframes up {
+  to {transform:translateY(-200px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  Javier  Alondra
+</div>
+
+<header>
+  <h1>Para ti, cachetitos </h1>
+</header>
+
+<div class="hero">
+  <img src="foto1.jpg">
+</div>
+
+<div id="contador"></div>
+
+<p class="frase">
+  "No ha sido perfecto... pero ha sido real, y eso lo hace aun mas valioso "
+</p>
+
+<section class="gallery">
+  <div class="photo" style="background-image:url('foto2.jpg')"></div>
+  <div class="photo" style="background-image:url('foto3.jpg')"></div>
+</section>
+
+<p class="frase">
+  "Entre risas, momentos simples y tambien días dificiles... seguimos eligiendonos "
+</p>
+
+<section>
+  <h2 style="text-align:center;"> Una carta para ti</h2>
+
+  <div class="envelope" onclick="openLetter()"></div>
+
+  <div class="letter" id="letter">
+    Alondra, mi cachetitos… <br><br>
+
+    Desde el 01/12/2024 comenzo algo que no sabia que necesitaba tanto en mi vida.  
+    No todo ha sido facil, hemos tenido momentos buenos y también otros no tanto...  
+    pero incluso en esas subidas y bajadas, siempre ha habido algo que no cambia: lo que siento por ti.<br><br>
+
+    Contigo aprendi que el amor no es perfecto, pero si es fuerte, paciente y real.  
+    Que no se trata solo de los dias felices, sino de seguir estando, incluso cuando las cosas se complican.<br><br>
+
+    Me encanta cada momento contigo…  
+    desde los más simples, como compartir unas palomitas, hasta los que se quedan guardados como recuerdos especiales.<br><br>
+
+    Gracias por estar, por quedarte, por ser tu.  
+    Y si la vida me diera la oportunidad de elegir de nuevo…  
+    sin dudarlo, te volvería a elegir a ti. <br><br>
+
+    Con todo mi amor,  
+    Javier 
+  </div>
+</section>
+
+<button onclick="finale()">Haz clic </button>
+
+<div id="final">
+  Feliz aniversario, cachetitos   
+  Gracias por ser parte de mi vida
+</div>
+
+<script>
+// CONTADOR
+const startDate = new Date("2024-12-01");
+
+function updateCounter(){
+  const now = new Date();
+  const diff = now - startDate;
+  const days = Math.floor(diff/(1000*60*60*24));
+  document.getElementById("contador").innerText =
+    "Han pasado " + days + " días desde que empezó nuestra historia ";
+}
+setInterval(updateCounter,1000);
+
+// CARTA
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+}
+
+// FINAL
+function finale(){
+  document.getElementById("final").style.display="block";
+
+  for(let i=0;i<50;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="0";
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),2000);
+  }
+}
+</script>
+
+</body>
+</html>
